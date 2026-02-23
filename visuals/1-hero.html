@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, height=630">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px;
+    height: 630px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0d0d14 0%, #1a0f1e 40%, #0f1a2e 100%);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  /* Subtle grid pattern */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  /* Glow orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+  }
+  .orb-1 { width: 300px; height: 300px; background: #ec4899; top: -80px; right: 100px; }
+  .orb-2 { width: 250px; height: 250px; background: #8b5cf6; bottom: -60px; left: 80px; }
+  .orb-3 { width: 200px; height: 200px; background: #14b8a6; top: 200px; right: -40px; opacity: 0.3; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    padding: 48px 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(236, 72, 153, 0.2);
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    color: #f9a8d4;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 650px;
+    letter-spacing: -1px;
+  }
+  h1 span {
+    background: linear-gradient(135deg, #f9a8d4, #c084fc, #67e8f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 16px;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+  .servers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+    max-width: 620px;
+  }
+  .server-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+  }
+  .server-chip .icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .ic-figma { background: #1e1e1e; border: 1px solid #444; }
+  .ic-flux { background: #1a1a2e; border: 1px solid #444; }
+  .ic-svg { background: #7c3aed; }
+  .ic-colors { background: #ec4899; }
+  .ic-spectrum { background: #e1251b; }
+  .ic-screen { background: #0891b2; }
+  .ic-unsplash { background: #111; border: 1px solid #333; }
+  .ic-icons { background: #f59e0b; }
+  .ic-blender { background: #ea7600; }
+  .ic-convert { background: #10b981; }
+
+  .platforms {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .platforms-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  .platform-logos {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .platform {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .platform .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .dot-claude { background: #d97706; }
+  .dot-chatgpt { background: #10a37f; }
+  .dot-openclaw { background: #ef4444; }
+
+  /* Right side big number */
+  .big-number {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: right;
+  }
+  .big-number .num {
+    font-size: 180px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.03) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .big-number .label {
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.3);
+    margin-top: -10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+    <div>
+      <div class="badge">MCP Server Bundle</div>
+      <h1>Design/Creative<br><span>Power Pack</span></h1>
+      <p class="subtitle">10 pre-configured AI tool servers for designers. Figma, color palettes, icons, 3D, screenshots, and more — all from your AI assistant.</p>
+    </div>
+
+    <div class="servers-grid">
+      <div class="server-chip"><div class="icon ic-figma">F</div>Figma</div>
+      <div class="server-chip"><div class="icon ic-flux">R</div>Replicate</div>
+      <div class="server-chip"><div class="icon ic-svg">S</div>SVGMaker</div>
+      <div class="server-chip"><div class="icon ic-colors">C</div>Colors</div>
+      <div class="server-chip"><div class="icon ic-spectrum">A</div>Spectrum</div>
+      <div class="server-chip"><div class="icon ic-screen">U</div>Screenshot</div>
+      <div class="server-chip"><div class="icon ic-unsplash">U</div>Unsplash</div>
+      <div class="server-chip"><div class="icon ic-icons">H</div>Hugeicons</div>
+      <div class="server-chip"><div class="icon ic-blender">B</div>Blender</div>
+      <div class="server-chip"><div class="icon ic-convert">C</div>Color Conv.</div>
+    </div>
+
+    <div class="platforms">
+      <span class="platforms-label">Works with</span>
+      <div class="platform-logos">
+        <div class="platform"><div class="dot dot-claude"></div>Claude Desktop</div>
+        <div class="platform"><div class="dot dot-chatgpt"></div>ChatGPT</div>
+        <div class="platform"><div class="dot dot-openclaw"></div>OpenClaw</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="big-number">
+    <div class="num">10</div>
+    <div class="label">MCP Servers</div>
+  </div>
+</body>
+</html>

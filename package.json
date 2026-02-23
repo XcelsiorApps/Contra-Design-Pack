@@ -1,0 +1,30 @@
+{
+  "name": "openclaw-design-pack",
+  "version": "1.0.0",
+  "description": "Curated bundle of 10 MCP servers for designers and creative professionals with automated compliance monitoring",
+  "main": "dist/monitor/src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "health-check": "node dist/monitor/src/index.js --mode health",
+    "release-check": "node dist/monitor/src/index.js --mode releases",
+    "full-check": "node dist/monitor/src/index.js --mode full",
+    "update-snapshots": "node dist/monitor/src/index.js --mode snapshot"
+  },
+  "keywords": ["mcp", "design", "creative", "figma", "claude", "compliance"],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "deep-diff": "^1.0.2",
+    "node-fetch": "^3.3.2",
+    "winston": "^3.17.0",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "@types/deep-diff": "^1.0.5",
+    "@types/node": "^22.13.4",
+    "@types/nodemailer": "^6.4.17",
+    "typescript": "^5.7.3"
+  }
+}

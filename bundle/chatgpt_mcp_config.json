@@ -1,0 +1,66 @@
+{
+  "mcpServers": {
+    "framelink-figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp"],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      },
+      "disabled": false
+    },
+    "replicate-flux": {
+      "command": "npx",
+      "args": ["-y", "replicate-flux-mcp"],
+      "env": {
+        "REPLICATE_API_TOKEN": "${REPLICATE_API_TOKEN}"
+      },
+      "disabled": false
+    },
+    "svgmaker": {
+      "command": "npx",
+      "args": ["@genwave/svgmaker-mcp"],
+      "env": {
+        "SVGMAKER_API_KEY": "${SVGMAKER_API_KEY}"
+      },
+      "disabled": false
+    },
+    "colors-and-fonts": {
+      "command": "npx",
+      "args": ["-y", "@colorsandfonts/mcp"],
+      "disabled": false
+    },
+    "adobe-spectrum": {
+      "command": "npx",
+      "args": ["@adobe/spectrum-design-data-mcp"],
+      "disabled": false
+    },
+    "universal-screenshot": {
+      "command": "npx",
+      "args": ["-y", "universal-screenshot-mcp"],
+      "disabled": false
+    },
+    "unsplash-smart": {
+      "command": "npx",
+      "args": ["@drumnation/unsplash-smart-mcp-server"],
+      "env": {
+        "UNSPLASH_ACCESS_KEY": "${UNSPLASH_ACCESS_KEY}"
+      },
+      "disabled": false
+    },
+    "hugeicons": {
+      "command": "npx",
+      "args": ["@hugeicons/mcp-server"],
+      "disabled": false
+    },
+    "blender-mcp": {
+      "command": "uvx",
+      "args": ["blender-mcp"],
+      "disabled": false
+    },
+    "color-convert": {
+      "command": "npx",
+      "args": ["-y", "mcp-color-convert@latest"],
+      "disabled": false
+    }
+  }
+}

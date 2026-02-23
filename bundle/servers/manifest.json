@@ -1,0 +1,152 @@
+{
+  "servers": [
+    {
+      "id": "framelink-figma",
+      "name": "Framelink Figma MCP",
+      "category": "Figma",
+      "description": "Read and inspect Figma designs, extract layout data, and translate designs into code",
+      "repo": "nichochar/figma-developer-mcp",
+      "package": "figma-developer-mcp",
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp"],
+      "license": "MIT",
+      "envVars": [
+        { "name": "FIGMA_API_KEY", "required": true, "description": "Figma Personal Access Token" }
+      ],
+      "tier": 2,
+      "docsUrl": "https://github.com/nichochar/figma-developer-mcp#readme"
+    },
+    {
+      "id": "replicate-flux",
+      "name": "Replicate Flux MCP",
+      "category": "Image Generation",
+      "description": "Generate images and SVGs using Flux models on Replicate",
+      "repo": "replicate/replicate-flux-mcp",
+      "package": "replicate-flux-mcp",
+      "command": "npx",
+      "args": ["-y", "replicate-flux-mcp"],
+      "license": "MIT",
+      "envVars": [
+        { "name": "REPLICATE_API_TOKEN", "required": true, "description": "Replicate API token" }
+      ],
+      "tier": 2,
+      "docsUrl": "https://github.com/replicate/replicate-flux-mcp#readme"
+    },
+    {
+      "id": "svgmaker",
+      "name": "SVGMaker MCP",
+      "category": "Vector",
+      "description": "Generate and edit SVG vector graphics with AI",
+      "repo": "nichochar/svgmaker-mcp",
+      "package": "@genwave/svgmaker-mcp",
+      "command": "npx",
+      "args": ["@genwave/svgmaker-mcp"],
+      "license": "MIT",
+      "envVars": [
+        { "name": "SVGMAKER_API_KEY", "required": true, "description": "SVGMaker API key" }
+      ],
+      "tier": 2,
+      "docsUrl": "https://github.com/nichochar/svgmaker-mcp#readme"
+    },
+    {
+      "id": "colors-and-fonts",
+      "name": "Colors & Fonts MCP",
+      "category": "Color",
+      "description": "Browse curated color palettes, gradients, and font pairings",
+      "repo": "nichochar/colorsandfonts-mcp",
+      "package": "@colorsandfonts/mcp",
+      "command": "npx",
+      "args": ["-y", "@colorsandfonts/mcp"],
+      "license": "MIT",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/colorsandfonts-mcp#readme"
+    },
+    {
+      "id": "adobe-spectrum",
+      "name": "Adobe Spectrum MCP",
+      "category": "Design Tokens",
+      "description": "Access Adobe Spectrum design system tokens, colors, and typography",
+      "repo": "nichochar/spectrum-design-data-mcp",
+      "package": "@adobe/spectrum-design-data-mcp",
+      "command": "npx",
+      "args": ["@adobe/spectrum-design-data-mcp"],
+      "license": "Apache-2.0",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/spectrum-design-data-mcp#readme"
+    },
+    {
+      "id": "universal-screenshot",
+      "name": "Universal Screenshot MCP",
+      "category": "Screenshot",
+      "description": "Capture screenshots of any webpage for design reference and QA",
+      "repo": "nichochar/universal-screenshot-mcp",
+      "package": "universal-screenshot-mcp",
+      "command": "npx",
+      "args": ["-y", "universal-screenshot-mcp"],
+      "license": "Apache-2.0",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/universal-screenshot-mcp#readme"
+    },
+    {
+      "id": "unsplash-smart",
+      "name": "Unsplash Smart MCP",
+      "category": "Stock Photos",
+      "description": "Search and retrieve high-quality stock photos from Unsplash",
+      "repo": "drumnation/unsplash-smart-mcp-server",
+      "package": "@drumnation/unsplash-smart-mcp-server",
+      "command": "npx",
+      "args": ["@drumnation/unsplash-smart-mcp-server"],
+      "license": "MIT",
+      "envVars": [
+        { "name": "UNSPLASH_ACCESS_KEY", "required": true, "description": "Unsplash API access key" }
+      ],
+      "tier": 2,
+      "docsUrl": "https://github.com/drumnation/unsplash-smart-mcp-server#readme"
+    },
+    {
+      "id": "hugeicons",
+      "name": "Hugeicons MCP",
+      "category": "Icons",
+      "description": "Browse and retrieve icons from the Hugeicons library",
+      "repo": "nichochar/hugeicons-mcp",
+      "package": "@hugeicons/mcp-server",
+      "command": "npx",
+      "args": ["@hugeicons/mcp-server"],
+      "license": "MIT",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/hugeicons-mcp#readme"
+    },
+    {
+      "id": "blender-mcp",
+      "name": "BlenderMCP",
+      "category": "3D",
+      "description": "Control Blender for 3D modeling, rendering, and scene manipulation",
+      "repo": "nichochar/blender-mcp",
+      "package": "blender-mcp",
+      "command": "uvx",
+      "args": ["blender-mcp"],
+      "license": "MIT",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/blender-mcp#readme"
+    },
+    {
+      "id": "color-convert",
+      "name": "Color Convert MCP",
+      "category": "Color",
+      "description": "Convert between color formats (HEX, RGB, HSL) and check accessibility contrast ratios",
+      "repo": "nichochar/mcp-color-convert",
+      "package": "mcp-color-convert",
+      "command": "npx",
+      "args": ["-y", "mcp-color-convert@latest"],
+      "license": "MIT",
+      "envVars": [],
+      "tier": 1,
+      "docsUrl": "https://github.com/nichochar/mcp-color-convert#readme"
+    }
+  ]
+}

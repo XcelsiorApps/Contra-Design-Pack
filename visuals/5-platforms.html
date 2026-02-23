@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, height=630">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px;
+    height: 630px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a12;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(236,72,153,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .content { position: relative; z-index: 1; text-align: center; }
+  h2 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  h2 span { color: #ec4899; }
+  .sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 50px;
+  }
+  .platforms {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+  .plat-card {
+    width: 280px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .plat-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+  }
+  .plat-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .pl-claude {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    box-shadow: 0 8px 30px rgba(217,119,6,0.3);
+  }
+  .pl-chatgpt {
+    background: linear-gradient(135deg, #0d9668, #10a37f);
+    box-shadow: 0 8px 30px rgba(16,163,127,0.3);
+  }
+  .pl-openclaw {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 8px 30px rgba(239,68,68,0.3);
+  }
+  .plat-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .plat-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+  .plat-status {
+    margin-top: 14px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(16,185,129,0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16,185,129,0.25);
+  }
+  .bottom-note {
+    font-size: 14px;
+    color: rgba(255,255,255,0.35);
+  }
+  .bottom-note strong {
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+</head>
+<body>
+  <div class="content">
+    <h2>Works with <span>every major platform</span></h2>
+    <p class="sub">One bundle. Three platforms. Same 10 servers.</p>
+
+    <div class="platforms">
+      <div class="plat-card">
+        <div class="plat-logo pl-claude">C</div>
+        <div class="plat-name">Claude Desktop</div>
+        <div class="plat-desc">Anthropic's desktop app with native MCP support</div>
+        <div class="plat-status">Supported</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-logo pl-chatgpt">G</div>
+        <div class="plat-name">ChatGPT</div>
+        <div class="plat-desc">OpenAI's app with Developer Mode MCP</div>
+        <div class="plat-status">Supported</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-logo pl-openclaw">O</div>
+        <div class="plat-name">OpenClaw</div>
+        <div class="plat-desc">Self-hosted AI agent with native MCP</div>
+        <div class="plat-status">Supported</div>
+      </div>
+    </div>
+
+    <p class="bottom-note">Setup script auto-detects your OS and writes to the <strong>correct config location</strong> for each platform.</p>
+  </div>
+</body>
+</html>

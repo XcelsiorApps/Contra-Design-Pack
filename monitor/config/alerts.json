@@ -1,0 +1,37 @@
+{
+  "channels": [
+    {
+      "type": "github-issues",
+      "enabled": true,
+      "config": {
+        "repo": "XcelsiorApps/Contra-Design-Pack"
+      }
+    },
+    {
+      "type": "slack",
+      "enabled": false,
+      "config": {
+        "webhook_url": ""
+      }
+    },
+    {
+      "type": "discord",
+      "enabled": false,
+      "config": {
+        "webhook_url": ""
+      }
+    },
+    {
+      "type": "email",
+      "enabled": false,
+      "config": {
+        "smtp_host": "",
+        "smtp_port": "587",
+        "smtp_user": "",
+        "smtp_pass": "",
+        "from": "openclaw-monitor@localhost",
+        "to": ""
+      }
+    }
+  ]
+}

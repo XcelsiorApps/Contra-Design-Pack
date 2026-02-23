@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, height=630">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px;
+    height: 630px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(180deg, #0a0a12 0%, #0f0f1e 100%);
+    color: #fff;
+    overflow: hidden;
+    padding: 44px 50px;
+  }
+  h2 {
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  h2 span { color: #ec4899; }
+  .subtitle {
+    text-align: center;
+    font-size: 15px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 36px;
+  }
+  .flow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+  }
+  .flow-step {
+    width: 190px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    position: relative;
+  }
+  .flow-icon-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.02));
+    z-index: -1;
+  }
+  .fi-1 { background: linear-gradient(135deg, #831843, #ec4899); }
+  .fi-2 { background: linear-gradient(135deg, #1e3a5f, #0891b2); }
+  .fi-3 { background: linear-gradient(135deg, #3b1d6e, #7c3aed); }
+  .fi-4 { background: linear-gradient(135deg, #7c2d12, #ea7600); }
+  .fi-5 { background: linear-gradient(135deg, #064e3b, #10b981); }
+
+  .flow-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .flow-server {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+  .flow-server strong {
+    color: rgba(255,255,255,0.65);
+    font-weight: 600;
+  }
+
+  .arrow {
+    display: flex;
+    align-items: center;
+    padding-top: 24px;
+    color: rgba(255,255,255,0.15);
+    font-size: 24px;
+    width: 40px;
+    justify-content: center;
+  }
+
+  /* Bottom prompt example */
+  .prompt-example {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .prompt-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .prompt-content {
+    flex: 1;
+  }
+  .prompt-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .prompt-text {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .prompt-result {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .result-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .rt-1 { background: rgba(236,72,153,0.2); color: #f9a8d4; }
+  .rt-2 { background: rgba(8,145,178,0.2); color: #67e8f9; }
+  .rt-3 { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+  .rt-4 { background: rgba(234,118,0,0.2); color: #fdba74; }
+  .rt-5 { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+</style>
+</head>
+<body>
+  <h2>One prompt. <span>Five servers.</span> Done.</h2>
+  <p class="subtitle">Your AI assistant orchestrates the entire design workflow automatically.</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-icon-wrap fi-1">&#127912;</div>
+      <div class="flow-label">Inspect</div>
+      <div class="flow-server"><strong>Figma</strong> reads your designs<br><strong>Screenshot</strong> captures references</div>
+    </div>
+    <div class="arrow">&#10141;</div>
+    <div class="flow-step">
+      <div class="flow-icon-wrap fi-2">&#127752;</div>
+      <div class="flow-label">Pick Colors</div>
+      <div class="flow-server"><strong>Colors & Fonts</strong> finds palettes<br><strong>Color Convert</strong> checks A11y</div>
+    </div>
+    <div class="arrow">&#10141;</div>
+    <div class="flow-step">
+      <div class="flow-icon-wrap fi-3">&#9999;&#65039;</div>
+      <div class="flow-label">Generate Assets</div>
+      <div class="flow-server"><strong>Replicate Flux</strong> creates images<br><strong>SVGMaker</strong> builds vectors</div>
+    </div>
+    <div class="arrow">&#10141;</div>
+    <div class="flow-step">
+      <div class="flow-icon-wrap fi-4">&#128444;&#65039;</div>
+      <div class="flow-label">Add Details</div>
+      <div class="flow-server"><strong>Hugeicons</strong> provides icons<br><strong>Unsplash</strong> finds photos</div>
+    </div>
+    <div class="arrow">&#10141;</div>
+    <div class="flow-step">
+      <div class="flow-icon-wrap fi-5">&#127922;</div>
+      <div class="flow-label">Build 3D</div>
+      <div class="flow-server"><strong>BlenderMCP</strong> models scenes<br><strong>Spectrum</strong> sets design tokens</div>
+    </div>
+  </div>
+
+  <div class="prompt-example">
+    <div class="prompt-avatar">&#9997;</div>
+    <div class="prompt-content">
+      <div class="prompt-label">You type one prompt</div>
+      <div class="prompt-text">"Pull my Figma mockup, find an accessible color palette, generate a hero image, create matching SVG icons, and suggest Spectrum design tokens."</div>
+      <div class="prompt-result">
+        <span class="result-tag rt-1">&#9989; Figma inspected</span>
+        <span class="result-tag rt-2">&#9989; Colors picked</span>
+        <span class="result-tag rt-3">&#9989; Image generated</span>
+        <span class="result-tag rt-4">&#9989; Icons created</span>
+        <span class="result-tag rt-5">&#9989; Tokens applied</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
